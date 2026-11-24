@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "OJ Home Care",
-  url: "https://ojhomecare.netlify.app",
+  url: "https://oj-homecare.vercel.app",
   homeTitle: "Home Care in Metro Atlanta",
   description:
     "Licensed, Medicare-certified home care for families across Metro Atlanta, delivered with compassion and respect.",
