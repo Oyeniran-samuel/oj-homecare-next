@@ -1,11 +1,24 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Why OJ" };
+export const metadata = createMetadata({
+  title: "Why Families Choose Us",
+  description:
+    "See why Metro Atlanta families choose OJ Home Care for licensed, Medicare-certified in-home support built around trust, dignity, and consistent caregivers.",
+  path: "/why-oj",
+});
 
 export default function WhyOjPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Why Families Choose Us", path: "/why-oj" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -21,9 +34,9 @@ export default function WhyOjPage() {
               {"Our Difference"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Why Families Choose Us"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Several families across our community trust OJ Home Care. Here is why they choose us and stay with us."}

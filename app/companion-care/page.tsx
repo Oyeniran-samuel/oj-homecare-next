@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Companion Care" };
+const description =
+  "Companion care from OJ Home Care brings regular conversation, shared hobbies, and meaningful connection to older adults across Metro Atlanta.";
+
+export const metadata = createMetadata({
+  title: "Companion Care",
+  description,
+  path: "/companion-care",
+});
 
 export default function CompanionCarePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Companion Care",
+          description,
+          path: "/companion-care",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Companion Care", path: "/companion-care" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function CompanionCarePage() {
               {"Companion Care"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Specialized Companion Care"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Loneliness and isolation are among the greatest health threats facing older adults. Our companion care services provide consistent, meaningful social engagement that lifts mood, sharpens the mind, and strengthens emotional well-being."}

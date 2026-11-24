@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Recovery & Transitional Care" };
+const description =
+  "Post-hospital recovery care from OJ Home Care helps older adults transition home safely with personal support and reduced rehospitalization risk.";
+
+export const metadata = createMetadata({
+  title: "Recovery & Transitional Care",
+  description,
+  path: "/recovery-care",
+});
 
 export default function RecoveryCarePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Recovery & Transitional Care",
+          description,
+          path: "/recovery-care",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Recovery Care", path: "/recovery-care" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function RecoveryCarePage() {
               {"Recovery Care"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Post-Hospital Recovery"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"The transition from hospital to home is one of the most vulnerable moments for older adults. OJ Home Care provides expert recovery support that reduces rehospitalization risk and speeds healing in the comfort of home."}

@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Respite Care" };
+const description =
+  "Respite care from OJ Home Care gives family caregivers dependable time to rest while their loved one receives professional support at home.";
+
+export const metadata = createMetadata({
+  title: "Respite Care for Families",
+  description,
+  path: "/respite-care",
+});
 
 export default function RespiteCarePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Respite Care",
+          description,
+          path: "/respite-care",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Respite Care", path: "/respite-care" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function RespiteCarePage() {
               {"Respite Care"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Respite Care for Families"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Family caregivers give everything — and they deserve rest too. OJ Home Care's respite services provide reliable, professional coverage so family members can recharge, knowing their loved one is in trusted, capable hands."}

@@ -1,0 +1,46 @@
+export const siteConfig = {
+  name: "OJ Home Care",
+  url: "https://ojhomecare.netlify.app",
+  homeTitle: "Home Care in Metro Atlanta",
+  description:
+    "Licensed, Medicare-certified home care for families across Metro Atlanta, delivered with compassion and respect.",
+  phone: "+14047160100",
+  email: "info@ojhomecare.com",
+  founder: "Juliana O.",
+  logo: "/images/oj-home-care-logo.jpg",
+  ogImage: {
+    path: "/images/home-onboarding-consultation.jpg",
+    width: 1080,
+    height: 608,
+    alt: "OJ Home Care consultation with a family",
+  },
+  serviceAreas: [
+    { name: "Cobb County", type: "AdministrativeArea" },
+    { name: "Cherokee County", type: "AdministrativeArea" },
+    { name: "Bartow County", type: "AdministrativeArea" },
+    { name: "Douglas County", type: "AdministrativeArea" },
+    { name: "Forsyth County", type: "AdministrativeArea" },
+    { name: "Fulton County", type: "AdministrativeArea" },
+    { name: "Gwinnett County", type: "AdministrativeArea" },
+    { name: "Paulding County", type: "AdministrativeArea" },
+    { name: "Decatur", type: "City" },
+    { name: "DeKalb County", type: "AdministrativeArea" },
+  ],
+} as const;
+
+export const siteRoutes = [
+  { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/personal-care", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/companion-care", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/memory-care", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/cognitive-wellness", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/recovery-care", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/chronic-care", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/respite-care", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/medication-support", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/why-oj", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/testimonials", priority: 0.6, changeFrequency: "monthly" },
+] as const;

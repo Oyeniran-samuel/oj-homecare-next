@@ -1,18 +1,26 @@
 import Image from "next/image";
 import ConsultationForm from "@/components/ConsultationForm";
 import ContactMessageForm from "@/components/ContactMessageForm";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Contact" };
+export const metadata = createMetadata({
+  title: "Contact Us",
+  description:
+    "Schedule a free home care consultation with OJ Home Care. Call (404) 716-0100, email our team, or send a message to discuss care in Metro Atlanta.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact Us", path: "/contact" },
+        ])}
+      />
       <section id={"schedule-consultation"} className={"bg-[#F7FAFA]"}>
         <div className={"mx-auto w-full max-w-[1400px] border-t border-[#E6ECEF] px-12 py-14 max-[767px]:px-5 max-[767px]:py-9"}>
           <div className={"mx-auto max-w-[720px] rounded-2xl border border-[#E4ECEC] bg-white p-9 shadow-[0_16px_44px_rgba(9,45,60,0.07)] max-[767px]:rounded-2xl max-[767px]:p-5"}>

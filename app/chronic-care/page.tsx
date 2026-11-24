@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Chronic Disease Management" };
+const description =
+  "OJ Home Care supports daily life with chronic conditions such as diabetes, heart disease, COPD, and arthritis through consistent in-home care in Metro Atlanta.";
+
+export const metadata = createMetadata({
+  title: "Chronic Disease Management",
+  description,
+  path: "/chronic-care",
+});
 
 export default function ChronicCarePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Chronic Disease Management",
+          description,
+          path: "/chronic-care",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Chronic Disease Management", path: "/chronic-care" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function ChronicCarePage() {
               {"Chronic Care"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Chronic Disease Management"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Living with a chronic condition doesn't have to mean living with limitations. Our caregivers are trained to support clients with diabetes, heart disease, COPD, arthritis, and other ongoing conditions — enabling confident, independent living at home."}

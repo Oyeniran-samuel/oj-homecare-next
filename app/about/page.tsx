@@ -1,11 +1,24 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — About Us" };
+export const metadata = createMetadata({
+  title: "About Us",
+  description:
+    "Meet the team behind OJ Home Care, a licensed, Medicare-certified agency serving Metro Atlanta families with compassionate, person-centered in-home care.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -21,9 +34,9 @@ export default function AboutPage() {
               {"A Letter From Our Founder"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Our Story Begins With You"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4"}>
               {"Dear Friend,"}

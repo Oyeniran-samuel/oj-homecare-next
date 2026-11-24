@@ -1,11 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
+import { createMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
+
+export const metadata = createMetadata({
+  title: `${siteConfig.homeTitle} | ${siteConfig.name}`,
+  description:
+    "Licensed, Medicare-certified home care in Metro Atlanta. OJ Home Care offers personal care, companion care, dementia support, respite, and recovery care.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 const stats = [
   ["4+", "Years Serving"],
   ["50+", "Clients Helped"],
   ["98%", "Satisfaction Rate"],
-  ["24/7", "Support Line"],
+  ["4.9★", "Client Rating"],
+];
+
+const trustSignals = [
+  ["100%", "Client retention"],
+  ["100%", "Licensed & insured"],
+  ["24/7", "Care & support"],
 ];
 
 const onboardingSteps = [
@@ -47,67 +63,66 @@ export default function Home() {
           />
         </div>
         <div className="homepage-hero-copy flex-1 bg-[linear-gradient(135deg,#0C3543_0%,#092D3C_58%,#072631_100%)] px-5 py-10 text-center text-white max-[767px]:flex-none max-[767px]:py-8">
-          <p className="mx-auto mb-5 flex w-fit items-center text-left text-[21px] leading-tight">
-            <Image
-              src="/images/oj-home-care-logo.jpg"
-              alt="OJ Home Care logo"
-              width={52}
-              height={52}
-              sizes="52px"
-              className="mr-3 inline-block h-[52px] w-[52px] rounded-full bg-white object-cover align-middle shadow-[0_0_0_3px_rgba(255,255,255,0.12)]"
-            />
-            <span className="inline-block text-left align-middle">
-              OJ Home Care
-              <small className="mt-1 block text-[13px] tracking-wide text-[#B8D5D0]">
-                Caring Hearts, Helping Hands
-              </small>
-            </span>
-          </p>
-          <p className="mb-2 text-[12px] font-semibold tracking-[2.4px] text-[#91C9BE] uppercase">
+          <p className="homepage-eyebrow mb-3 text-[12px] font-semibold tracking-[2.4px] text-[#A6D4CA] uppercase">
             Premium At-Home Care
           </p>
-          <h1 className="mx-auto mb-4 max-w-4xl text-[clamp(38px,5.2vw,68px)] leading-[1.08] font-semibold tracking-[-0.045em] max-[767px]:text-[clamp(32px,8vw,42px)]">
+          <h1 className="mx-auto mb-4 max-w-4xl text-[clamp(40px,5.2vw,68px)] leading-[1.06] font-semibold tracking-[-0.045em] max-[767px]:text-[clamp(34px,8vw,42px)]">
             Care That Feels Like Family
           </h1>
-          <p className="mx-auto mb-7 max-w-[680px] text-[16px] leading-[1.8] text-white/85 max-[767px]:text-[15px]">
+          <p className="homepage-hero-description mx-auto mb-7 max-w-[620px] text-[16px] leading-[1.8] text-white/85 max-[767px]:text-[15px]">
             Compassionate, professional home care services tailored to your
             loved one&apos;s unique needs — in the comfort and familiarity of
             home.
           </p>
-          <p>
-            <a
-              className="inline-block max-w-full rounded-full bg-[#0D7377] px-6 py-3 text-[15px] font-semibold text-white no-underline shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-colors hover:bg-[#0B5656]"
-              href="tel:+14047160100"
+          <div className="homepage-hero-actions flex flex-wrap items-center justify-center gap-3">
+            <Link
+              className="homepage-primary-action inline-flex min-h-12 items-center justify-center rounded-full bg-[#0D7377] px-7 py-3 text-[15px] font-semibold text-white no-underline shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-colors hover:bg-[#0B5656]"
+              href="/contact"
             >
               Schedule a Free Consultation
+            </Link>
+            <a
+              className="homepage-phone-action inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-6 py-3 text-[15px] font-medium text-white no-underline transition-colors hover:border-white/60 hover:bg-white/5"
+              href="tel:+14047160100"
+            >
+              Call (404) 716-0100
             </a>
-          </p>
+          </div>
         </div>
       </section>
 
-      <div className="homepage-trust-strip border-b border-[#E6ECEF] bg-[#F7FAFA] px-5 py-4">
-        <div className="mx-auto grid max-w-[1100px] grid-cols-4 gap-3 text-center text-[13px] max-[767px]:grid-cols-2 max-[420px]:gap-2">
-          <p className="my-0"><b className="mr-1 text-[#0D7377]">100%</b> Client Retention</p>
-          <p className="my-0"><b className="mr-1 text-[#0D7377]">4.9 ★</b> Client Rating</p>
-          <p className="my-0"><b className="mr-1 text-[#0D7377]">100%</b> Licensed &amp; Insured</p>
-          <p className="my-0"><b className="mr-1 text-[#0D7377]">24/7</b> Care Available</p>
-        </div>
-      </div>
-
       <section
         id="index-stats"
-        className="homepage-stats mx-auto w-full max-w-[1400px] border-t border-[#E6ECEF] bg-[#F5F7F9] px-12 py-14 max-[767px]:px-5 max-[767px]:py-9"
+        className="homepage-stats border-y border-[#E5ECE9] bg-[#F6F8F5]"
       >
-        <div className="grid grid-cols-4 gap-3 text-center max-[767px]:grid-cols-2 max-[420px]:gap-2">
-          {stats.map(([value, label]) => (
-            <div
-              key={label}
-              className="rounded-2xl border border-[#E4ECEC] bg-white px-2 py-5 shadow-[0_8px_24px_rgba(9,45,60,0.055)] max-[420px]:px-1.5"
-            >
-              <b className="block text-[30px] leading-tight tracking-[-0.03em] text-[#0D7377] max-[420px]:text-[25px]">{value}</b>
-              <span className="text-[13px] text-[#53676D]">{label}</span>
-            </div>
-          ))}
+        <div className="mx-auto w-full max-w-[1200px] px-8 py-12 max-[767px]:px-5 max-[767px]:py-9">
+          <div className="homepage-proof-heading mb-6 text-center">
+            <p className="mb-1 text-[11px] font-semibold tracking-[2px] text-[#0D7377] uppercase">
+              Trusted home care
+            </p>
+            <h2 className="mb-0 text-[26px] font-semibold max-[767px]:text-[22px]">
+              Experience and care you can count on
+            </h2>
+          </div>
+          <div className="homepage-stat-grid grid grid-cols-4 gap-3 text-center max-[767px]:grid-cols-2 max-[420px]:gap-2">
+            {stats.map(([value, label]) => (
+              <div
+                key={label}
+                className="rounded-2xl border border-[#E4ECEC] bg-white px-2 py-5 shadow-[0_8px_24px_rgba(9,45,60,0.045)] max-[420px]:rounded-xl max-[420px]:px-1.5"
+              >
+                <b className="block text-[30px] leading-tight tracking-[-0.03em] text-[#0D7377] max-[420px]:text-[25px]">{value}</b>
+                <span className="text-[13px] text-[#53676D]">{label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="homepage-trust-signals mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 border-t border-[#E1E9E6] pt-4 max-[767px]:gap-x-5">
+            {trustSignals.map(([value, label]) => (
+              <p key={label} className="my-0 inline-flex items-center gap-1.5 text-[12px] text-[#53676D]">
+                <b className="text-[#0D7377]">{value}</b>
+                {label}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 

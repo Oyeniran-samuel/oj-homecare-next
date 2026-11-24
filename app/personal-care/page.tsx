@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Personal Care" };
+const description =
+  "Get respectful help with bathing, dressing, mobility, meals, and daily routines from OJ Home Care's personal care team in Metro Atlanta.";
+
+export const metadata = createMetadata({
+  title: "Personal Care Assistance",
+  description,
+  path: "/personal-care",
+});
 
 export default function PersonalCarePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Personal Care",
+          description,
+          path: "/personal-care",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Personal Care", path: "/personal-care" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function PersonalCarePage() {
               {"Personal Care"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Personal Care Services"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Our personal care services support daily living with warmth and professionalism. Whether assistance is needed for a few hours or around the clock, our caregivers provide dignified, respectful help with everyday activities."}

@@ -1,12 +1,25 @@
 import Image from "next/image";
-import type { Metadata } from "next";
 import TestimonialsAutoscroll from "@/components/TestimonialsAutoscroll";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Testimonials" };
+export const metadata = createMetadata({
+  title: "Client Testimonials",
+  description:
+    "Read what families say about OJ Home Care's compassionate caregivers and the difference reliable in-home support has made in their lives.",
+  path: "/testimonials",
+});
 
 export default function TestimonialsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Client Testimonials", path: "/testimonials" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -24,9 +37,9 @@ export default function TestimonialsPage() {
                 {"Testimonials"}
               </p>
               {" "}
-              <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+              <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
                 {"Stories from Families We Serve"}
-              </h2>
+              </h1>
               {" "}
               <p className={"mt-0 mb-4 text-[#5A6D74]"}>
                 {"Nothing speaks louder than the voices of the families we care for. Here is what our clients and their loved ones say about their experience with OJ Home Care."}

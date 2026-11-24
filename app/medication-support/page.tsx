@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Medication Support" };
+const description =
+  "Medication support from OJ Home Care helps clients take the right dose at the right time, with careful reminders and documentation at home.";
+
+export const metadata = createMetadata({
+  title: "Medication Support",
+  description,
+  path: "/medication-support",
+});
 
 export default function MedicationSupportPage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Medication Support",
+          description,
+          path: "/medication-support",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Medication Support", path: "/medication-support" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function MedicationSupportPage() {
               {"Medication Care"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Medication Support & Management"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Medication errors are among the leading causes of hospitalizations in older adults. Our caregivers provide careful, consistent medication support — ensuring every dose is taken correctly, on time, and safely documented."}

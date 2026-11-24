@@ -1,32 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Services" };
+export const metadata = createMetadata({
+  title: "Home Care Services",
+  description:
+    "Explore OJ Home Care's Metro Atlanta services: personal care, companion care, dementia support, recovery care, respite, and medication assistance.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
       {" "}
       {" "}
-      <div className={"mx-auto w-full max-w-[1400px] border-t border-[#E6ECEF] px-12 py-14 max-[767px]:px-5 max-[767px]:py-9"}>
+      <div className={"services-page mx-auto w-full max-w-[1400px] border-t border-[#E6ECEF] px-12 py-14 max-[767px]:px-5 max-[767px]:py-9"}>
         {" "}
-        <p className={"mt-0 mb-2 text-[13px] font-semibold tracking-[2px] text-[#0D7377] uppercase"}>
+        <p className={"services-kicker mt-0 mb-2 text-[13px] font-semibold tracking-[2px] text-[#0D7377] uppercase"}>
           {"Our Services"}
         </p>
         {" "}
-        <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+        <h1 className={"services-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
           {"Care Services"}
-        </h2>
+        </h1>
         {" "}
-        <p className={"mt-0 mb-4 text-[#5A6D74] xl:line-clamp-3"}>
+        <p className={"services-intro mt-0 mb-4 text-[#5A6D74] xl:line-clamp-3"}>
           {"Select a service to read the full details."}
         </p>
         {" "}
-        <div className={"mt-6 grid grid-cols-3 gap-8 max-[1023px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:gap-6 xl:grid-cols-4 xl:gap-6"}>
+        <div className={"services-grid mt-6 grid grid-cols-3 gap-8 max-[1023px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:gap-6 xl:grid-cols-4 xl:gap-6"}>
           {" "}
           <Link href={"/personal-care"} className={"flex h-full w-full min-w-0 flex-col rounded-2xl border border-[#E6ECEF] bg-white px-6 py-5 text-[#092D3C] no-underline shadow-[0_8px_24px_rgba(9,45,60,0.10)] transition-all hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(9,45,60,0.14)] [&_p.sub]:ml-[60px]"}>
             {" "}

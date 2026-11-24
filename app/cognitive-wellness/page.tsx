@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { createMetadata } from "@/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = { title: "OJ Home Care — Cognitive Wellness" };
+const description =
+  "OJ Home Care's cognitive wellness program uses structured activities to support memory, engagement, and daily confidence for clients in Metro Atlanta.";
+
+export const metadata = createMetadata({
+  title: "Cognitive Wellness Support",
+  description,
+  path: "/cognitive-wellness",
+});
 
 export default function CognitiveWellnessPage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Cognitive Wellness",
+          description,
+          path: "/cognitive-wellness",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Home Care Services", path: "/services" },
+          { name: "Cognitive Wellness", path: "/cognitive-wellness" },
+        ])}
+      />
       {" "}
       {" "}
       {" "}
@@ -27,9 +50,9 @@ export default function CognitiveWellnessPage() {
               {"Cognitive Wellness"}
             </p>
             {" "}
-            <h2 className={"text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
+            <h1 className={"page-title text-[34px] font-bold max-[767px]:text-2xl after:mt-2.5 after:block after:h-1 after:w-14 after:bg-[#0D7377] after:content-['']"}>
               {"Memory Support Activities"}
-            </h2>
+            </h1>
             {" "}
             <p className={"mt-0 mb-4 text-[#5A6D74]"}>
               {"Cognitive engagement is one of the most powerful tools in memory care. Our structured activity programs are designed to stimulate the mind, reduce cognitive decline, and bring daily moments of joy and accomplishment."}
