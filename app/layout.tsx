@@ -17,7 +17,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `Home Care in Metro Atlanta | ${siteConfig.name}`,
+    default: `${siteConfig.homeTitle} | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `Home Care in Metro Atlanta | ${siteConfig.name}`,
+    title: `${siteConfig.homeTitle} | ${siteConfig.name}`,
     description: siteConfig.description,
     images: [
       {
@@ -40,13 +40,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Home Care in Metro Atlanta | ${siteConfig.name}`,
+    title: `${siteConfig.homeTitle} | ${siteConfig.name}`,
     description: siteConfig.description,
     images: [absoluteUrl(siteConfig.ogImage.path)],
   },
   robots: {
     index: true,
     follow: true,
+  },
+  verification: {
+    google: "84dO7UNFVF-RpAdGR622FJ0BokQJhOcfJLweTTn3USQ",
   },
 };
 
