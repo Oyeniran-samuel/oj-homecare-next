@@ -22,7 +22,7 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-[#092D3C] text-sm leading-[1.6] text-[#C6D5D9]"
+      className="border-t border-white/10 bg-[#092D3C] text-sm leading-[1.6] text-[#C6D5D9]"
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-[2fr_1fr_1fr_1.5fr] items-start gap-[clamp(20px,4vw,60px)] px-[5%] pt-20 pb-10 max-[1100px]:grid-cols-2 max-[1100px]:gap-8 max-[1100px]:px-[5%] max-[1100px]:pt-14 max-[1100px]:pb-8 max-[767px]:grid-cols-2 max-[767px]:gap-x-6 max-[767px]:gap-y-8 max-[767px]:px-5 max-[767px]:pt-9 max-[767px]:pb-6 max-[767px]:text-left">
         <div className="max-[767px]:col-span-2">
@@ -56,7 +56,7 @@ export default function Footer() {
               <Link
                 key={label}
                 href={href}
-                className="text-[#C6D5D9] no-underline transition-colors hover:text-[#0F6E6E]"
+                className="text-[#C6D5D9] no-underline transition-colors hover:text-[#9ED8D0] hover:underline hover:underline-offset-4"
               >
                 {label}
               </Link>
@@ -73,7 +73,7 @@ export default function Footer() {
               <Link
                 key={label}
                 href={href}
-                className="text-[#C6D5D9] no-underline transition-colors hover:text-[#0F6E6E]"
+                className="text-[#C6D5D9] no-underline transition-colors hover:text-[#9ED8D0] hover:underline hover:underline-offset-4"
               >
                 {label}
               </Link>
@@ -88,7 +88,7 @@ export default function Footer() {
           <div className="mb-[15px]">
             <a
               href="tel:+14047160100"
-              className="text-[#C6D5D9] no-underline transition-colors hover:text-[#0F6E6E]"
+              className="text-[#C6D5D9] no-underline transition-colors hover:text-[#9ED8D0] hover:underline hover:underline-offset-4"
             >
               +1 404-716-0100
             </a>
@@ -96,7 +96,7 @@ export default function Footer() {
           <div className="mb-[15px]">
             <a
               href="mailto:info@ojhomecare.com"
-              className="break-all text-[#C6D5D9] no-underline transition-colors hover:text-[#0F6E6E]"
+              className="break-all text-[#C6D5D9] no-underline transition-colors hover:text-[#9ED8D0] hover:underline hover:underline-offset-4"
             >
               info@ojhomecare.com
             </a>
@@ -110,7 +110,7 @@ export default function Footer() {
           <p className="mt-5 max-[767px]:mt-2">
             <Link
               href="/contact"
-              className="inline-block max-w-full rounded-lg bg-[#0D7377] px-4 py-2.5 font-semibold whitespace-normal text-white no-underline transition-colors hover:bg-[#0B5656]"
+              className="inline-flex min-h-11 max-w-full items-center justify-center rounded-xl bg-[linear-gradient(135deg,#0F807E_0%,#0B6669_100%)] px-5 py-2.5 font-semibold whitespace-normal text-white no-underline shadow-[0_8px_22px_rgba(0,0,0,0.2)] ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:brightness-110"
             >
               Schedule a Free Consultation
             </Link>
@@ -124,7 +124,7 @@ export default function Footer() {
           Built by{" "}
           <a
             href="https://ogigrid.com/"
-            className="font-semibold text-[#C6D5D9] no-underline hover:text-[#0F6E6E]"
+            className="font-semibold text-[#C6D5D9] no-underline hover:text-[#9ED8D0] hover:underline hover:underline-offset-4"
           >
             Ogigrid Smart Solutions
           </a>

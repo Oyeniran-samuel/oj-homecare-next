@@ -106,7 +106,7 @@ export default function AboutPage() {
                 {"Licensed & Certified"}
               </h3>
               <p className={"mt-0 mb-4 text-[#5A6D74]"}>
-                {"Fully licensed, bonded, and insured to operate across all states we serve."}
+                {"Fully licensed, bonded, and insured to serve families across our Georgia service area."}
               </p>
             </div>
             {" "}

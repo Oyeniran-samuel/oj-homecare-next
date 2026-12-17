@@ -15,16 +15,56 @@ export const siteConfig = {
     alt: "OJ Home Care consultation with a family",
   },
   serviceAreas: [
-    { name: "Cobb County", type: "AdministrativeArea" },
-    { name: "Cherokee County", type: "AdministrativeArea" },
-    { name: "Bartow County", type: "AdministrativeArea" },
-    { name: "Douglas County", type: "AdministrativeArea" },
-    { name: "Forsyth County", type: "AdministrativeArea" },
-    { name: "Fulton County", type: "AdministrativeArea" },
-    { name: "Gwinnett County", type: "AdministrativeArea" },
-    { name: "Paulding County", type: "AdministrativeArea" },
-    { name: "Decatur", type: "City" },
-    { name: "DeKalb County", type: "AdministrativeArea" },
+    {
+      name: "Cobb County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 33.939926, lng: -84.57411 },
+    },
+    {
+      name: "Cherokee County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 34.244317, lng: -84.475057 },
+    },
+    {
+      name: "Bartow County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 34.240917, lng: -84.838188 },
+    },
+    {
+      name: "Douglas County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 33.701242, lng: -84.767314 },
+    },
+    {
+      name: "Forsyth County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 34.225143, lng: -84.127408 },
+    },
+    {
+      name: "Fulton County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 33.790034, lng: -84.468182 },
+    },
+    {
+      name: "Gwinnett County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 33.958756, lng: -84.025735 },
+    },
+    {
+      name: "Paulding County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 33.92103, lng: -84.867169 },
+    },
+    {
+      name: "Decatur",
+      type: "City",
+      coordinates: { lat: 33.771067, lng: -84.295784 },
+    },
+    {
+      name: "DeKalb County",
+      type: "AdministrativeArea",
+      coordinates: { lat: 33.770661, lng: -84.226343 },
+    },
   ],
 } as const;
 

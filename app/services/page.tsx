@@ -39,7 +39,9 @@ export default function ServicesPage() {
           {"Select a service to read the full details."}
         </p>
         {" "}
-        <div className={"services-grid mt-6 grid grid-cols-3 gap-8 max-[1023px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:gap-6 xl:grid-cols-4 xl:gap-6"}>
+        <h2 className={"content-section-title"}>{"Explore Our Care Services"}</h2>
+        {" "}
+        <div className={"services-grid mt-0 grid grid-cols-3 gap-8 max-[1023px]:grid-cols-2 max-[767px]:grid-cols-1 max-[767px]:gap-6 xl:grid-cols-4 xl:gap-6"}>
           {" "}
           <Link href={"/personal-care"} className={"flex h-full w-full min-w-0 flex-col rounded-2xl border border-[#E6ECEF] bg-white px-6 py-5 text-[#092D3C] no-underline shadow-[0_8px_24px_rgba(9,45,60,0.10)] transition-all hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(9,45,60,0.14)] [&_p.sub]:ml-[60px]"}>
             {" "}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LazyServiceAreaMap from "@/components/LazyServiceAreaMap";
 import { createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -192,6 +193,72 @@ export default function Home() {
             </p>
             <footer><cite>Client Family Member</cite></footer>
           </blockquote>
+        </div>
+      </section>
+
+      <section id="service-areas" className="homepage-service-areas">
+        <div className="homepage-service-area-inner">
+          <div className="homepage-service-area-grid">
+            <div className="service-area-copy">
+              <p className="service-area-eyebrow">Service Area</p>
+              <h2 className="service-area-title">
+                Proudly Serving Metro Atlanta Families
+              </h2>
+              <p className="service-area-description">
+                From Cobb and Fulton to Gwinnett and DeKalb, OJ Home Care brings
+                compassionate, professional care to seniors across Metro
+                Atlanta — right in the comfort of home.
+              </p>
+              <div className="service-area-list" role="list" aria-label="Locations we serve">
+                {siteConfig.serviceAreas.map((area) => (
+                  <div key={area.name} className="service-area-card" role="listitem">
+                    <span className="service-area-card-icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </span>
+                    <span className="service-area-card-name">{area.name}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="service-area-note">
+                Don&apos;t see your city or county?{" "}
+                <Link href="/contact">Contact us</Link> to confirm coverage for
+                your address.
+              </p>
+            </div>
+
+            <div className="service-area-map-panel">
+              <div className="service-area-map-header">
+                <h3 className="service-area-map-title">Our Service Area</h3>
+                <span className="service-area-map-badge">Metro Atlanta</span>
+              </div>
+              <LazyServiceAreaMap />
+              <div className="service-area-map-footer">
+                <p className="service-area-map-note">
+                  Markers show representative locations, not service
+                  boundaries. Contact us to confirm service availability at
+                  your address.
+                </p>
+                <a
+                  className="service-area-map-link"
+                  href="https://www.openstreetmap.org/#map=9/33.749/-84.388"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View larger map
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

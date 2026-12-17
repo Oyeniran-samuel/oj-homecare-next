@@ -62,6 +62,8 @@ export default function CompanionCarePage() {
               {"A trusted companion visits regularly to share conversation, assist with hobbies, and provide the kind of genuine friendship that makes each day worth looking forward to."}
             </p>
             {" "}
+            <h2 className={"content-section-title"}>{"What's Included"}</h2>
+            {" "}
             <div className={"inline-block w-[300px] overflow-hidden pt-3 align-top mr-5 max-[767px]:mb-5 max-[767px]:block max-[767px]:w-full max-[767px]:mr-0 [&_h3]:ml-14 [&_p]:ml-14"}>
               <span className={"float-left mr-3 flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#DFF0F0] text-[#0D7377] [&_svg]:h-7 [&_svg]:w-7"}>
                 <svg viewBox={"32,275,20,20"} xmlns={"http://www.w3.org/2000/svg"}>
